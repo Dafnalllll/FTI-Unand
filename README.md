@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Website Fakultas Teknologi Informasi Universitas Andalas
 
-## Getting Started
+<p align="center">
+  <img src="./public/icons/Logo%20FTI%202.webp" alt="Logo Fakultas Teknologi Informasi Universitas Andalas" width="180">
+</p>
 
-First, run the development server:
+Website resmi Fakultas Teknologi Informasi Universitas Andalas (FTI Unand) menyediakan informasi mengenai fakultas, civitas akademika, program studi, akademik, program dukungan, layanan, serta kegiatan yang dapat diakses dengan mudah oleh mahasiswa, calon mahasiswa, orang tua, alumni, mitra, dan masyarakat umum.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Tentang FTI Unand
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+FTI Unand hadir sebagai lingkungan pendidikan yang membentuk generasi unggul di era digital melalui inovasi, riset, dan pendidikan teknologi informasi yang berstandar global. Melalui website ini, pengguna dapat mengenal identitas fakultas, profil kepemimpinan, sumber daya manusia, serta arah pengembangan FTI Unand.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Informasi yang dapat ditemukan pengguna
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Profil Fakultas
 
-## Learn More
+Pengguna dapat melihat:
 
-To learn more about Next.js, take a look at the following resources:
+- Visi, misi, dan tujuan Fakultas;
+- Sejarah, struktur organisasi, dan pimpinan;
+- Informasi pimpinan, dosen, dan tenaga kependidikan;
+- Informasi keterbukaan publik melalui PPID.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Program Studi
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Website menyajikan tiga program studi di lingkungan FTI Unand:
 
-## Deploy on Vercel
+- Teknik Komputer;
+- Sistem Informasi;
+- Informatika.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Setiap program studi memiliki halaman khusus yang menjelaskan gambaran bidang studi, fokus pembelajaran, serta peluang pengembangan keilmuan.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Akademik dan Kegiatan
+
+Pengguna dapat menemukan:
+
+- Kalender akademik dan agenda kegiatan;
+- Informasi beasiswa serta kesempatan magang;
+- Prestasi mahasiswa dan Fakultas;
+- Berita, galeri, dan dokumentasi kegiatan;
+- Informasi magang, pertukaran, karya mahasiswa, serta hal yang dipelajari di FTI.
+
+### Layanan dan Berkas
+
+Website menyediakan informasi layanan untuk membantu kebutuhan pengguna, antara lain:
+
+- Layanan kemahasiswaan;
+- Layanan akademik;
+- Layanan umum;
+- Unduhan berkas dan dokumen yang disediakan oleh Fakultas.
+
+Pengguna juga dapat melihat estimasi biaya dan informasi akomodasi yang berkaitan dengan pembelajaran di FTI Unand.
+
+### Kontak dan Lokasi
+
+Informasi kontak Fakultas, alamat email, nomor WhatsApp, dan lokasi Kampus Limau Manis dapat diakses langsung melalui website. Pengguna juga dapat menjelajahi tautan media sosial resmi FTI Unand untuk mendapatkan informasi terkini.
+
+## Kemudahan penggunaan
+
+- Tampilan dapat digunakan pada perangkat desktop maupun mobile;
+- Navigasi dikelompokkan berdasarkan profil, SDM, program studi, akademik, program, layanan, dan berita;
+- Pilihan bahasa tersedia agar informasi dapat dibaca dalam bahasa yang dipilih pengguna;
+- Halaman berita dan galeri memudahkan pengguna menjelajahi informasi serta dokumentasi kegiatan;
+- Kontak dan lokasi resmi disediakan sebagai akses cepat bagi pengguna yang membutuhkan bantuan atau kunjungan langsung.
