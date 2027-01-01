@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 const SCROLL_THRESHOLD = 400;
 
 export default function ScrollToTop() {
+  const { t } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export default function ScrollToTop() {
         <motion.button
           type="button"
           onClick={handleClick}
-          aria-label="Scroll ke atas"
+          aria-label={t("Scroll ke atas")}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}

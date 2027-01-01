@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Eye, Target } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { useLanguage } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -13,6 +14,7 @@ const misi = [
 ];
 
 export default function VisiMisi() {
+  const { t } = useLanguage();
   return (
     <section
       id="visi-misi"
@@ -68,12 +70,11 @@ export default function VisiMisi() {
               <div className="text-center md:text-left">
                 <span className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white shadow-md">
                   <Eye size={13} />
-                  Visi
+                  {t("Visi")}
                 </span>
 
                 <p className="mt-5 text-xl font-semibold leading-relaxed text-slate-700 md:text-xl">
-                  Menjadi Fakultas Teknologi Informasi yang bermutu dan
-                  bereputasi nasional pada tahun 2028.
+                  {t("Menjadi Fakultas Teknologi Informasi yang bermutu dan bereputasi nasional pada tahun 2028.")}
                 </p>
               </div>
             </div>
@@ -114,7 +115,7 @@ export default function VisiMisi() {
               <div className="text-center md:text-left">
                 <span className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-white shadow-md">
                   <Target size={13} />
-                  Misi
+                  {t("Misi")}
                 </span>
 
                 <div className="mt-6 space-y-5">
@@ -136,7 +137,7 @@ export default function VisiMisi() {
                       </div>
 
                       <p className="text-lg leading-relaxed text-slate-600">
-                        {item}
+                        {t(item)}
                       </p>
                     </motion.div>
                   ))}

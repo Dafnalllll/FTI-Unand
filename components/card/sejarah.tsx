@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/lib/i18n";
 import { LucideIcon } from "lucide-react";
 
 interface SejarahCardProps {
@@ -15,6 +16,7 @@ interface SejarahCardProps {
 }
 
 export default function SejarahCard({ item, index }: SejarahCardProps) {
+  const { t } = useLanguage();
   const isLeft = index % 2 === 0;
   const Icon = item.icon;
 
@@ -81,14 +83,14 @@ export default function SejarahCard({ item, index }: SejarahCardProps) {
           </span>
         </div>
 
-        <h3 className="mt-4 text-lg font-bold text-slate-800">{item.title}</h3>
+        <h3 className="mt-4 text-lg font-bold text-slate-800">{t(item.title)}</h3>
 
         <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          {item.date}
+          {t(item.date)}
         </p>
 
         <p className="mt-4 leading-relaxed text-slate-600">
-          {item.description}
+          {t(item.description)}
         </p>
 
         <span

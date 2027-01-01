@@ -1,7 +1,12 @@
+"use client";
+
 import NotFoundIllustration from "./illustration";
 import NotFoundActions from "./actions";
+import { useLanguage } from "@/lib/i18n";
 
 export default function NotFoundPage() {
+  const { t } = useLanguage();
+
   return (
     <section className="flex flex-1 justify-center px-6 pt-40 pb-16 sm:pt-48 sm:pb-24">
       <div className="w-full max-w-4xl">
@@ -31,12 +36,11 @@ export default function NotFoundPage() {
               </span>
 
               <h1 className="mt-5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-                Halaman Tidak Ditemukan
+                {t("Halaman Tidak Ditemukan")}
               </h1>
 
               <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-500 sm:text-base">
-                Sepertinya halaman yang Anda cari telah dipindahkan, dihapus,
-                atau tidak pernah ada.
+                {t("Sepertinya halaman yang Anda cari telah dipindahkan, dihapus, atau tidak pernah ada.")}
               </p>
 
               <div className="mt-8">

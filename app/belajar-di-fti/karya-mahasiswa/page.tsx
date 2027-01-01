@@ -9,8 +9,10 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import KaryaCard from "@/components/card/karya";
 
 import { karyaData } from "@/data/karya";
+import { useLanguage } from "@/lib/i18n";
 
 export default function KaryaMahasiswaPage() {
+    const { t } = useLanguage();
     const scrollToKarya = () => {
       const section = document.getElementById("karya-section");
 
@@ -49,23 +51,20 @@ export default function KaryaMahasiswaPage() {
             transition={{ duration: 0.8 }}
           >
             <span className="text-sm font-bold uppercase tracking-[0.35em] text-slate-500">
-              Etalase Inovasi Mahasiswa
+              {t("Etalase Inovasi Mahasiswa")}
             </span>
 
             <h1 className="mt-4 text-4xl font-extrabold leading-tight text-zinc-900 md:text-6xl">
-              Inovasi dan Kreativitas dalam Aksi
+              {t("Inovasi dan Kreativitas dalam Aksi")}
             </h1>
 
             <div className="mt-8 space-y-6 text-lg leading-relaxed text-zinc-600">
               <p>
-                Mahasiswa Fakultas Teknologi Informasi aktif menghasilkan
-                berbagai aplikasi, penelitian, solusi digital, serta inovasi
-                teknologi yang memberikan dampak nyata bagi masyarakat.
+                {t("Mahasiswa Fakultas Teknologi Informasi aktif menghasilkan berbagai aplikasi, penelitian, solusi digital, serta inovasi teknologi yang memberikan dampak nyata bagi masyarakat.")}
               </p>
 
               <p>
-                Berbagai karya ini merupakan hasil kolaborasi akademik, riset
-                laboratorium, kompetisi, dan pengembangan startup teknologi.
+                {t("Berbagai karya ini merupakan hasil kolaborasi akademik, riset laboratorium, kompetisi, dan pengembangan startup teknologi.")}
               </p>
             </div>
             <button
@@ -88,7 +87,7 @@ export default function KaryaMahasiswaPage() {
               hover:translate-y-0.5
             "
             >
-              Lihat Karya Mahasiswa ↓
+              {t("Lihat Karya Mahasiswa")} ↓
             </button>
           </motion.div>
 
@@ -124,7 +123,7 @@ export default function KaryaMahasiswaPage() {
             >
               <Image
                 src="/images/belajar-fti/karya-hero.jpg"
-                alt="Karya Mahasiswa"
+                alt={t("Karya Mahasiswa")}
                 width={600}
                 height={400}
                 className="
@@ -160,10 +159,10 @@ export default function KaryaMahasiswaPage() {
                   <Rocket className="h-6 w-6 text-slate-700" />
                 </div>
 
-                <h3 className="font-bold">Pengembangan Startup</h3>
+                <h3 className="font-bold">{t("Pengembangan Startup")}</h3>
 
                 <p className="mt-2 text-sm text-zinc-600">
-                  Transformasi ide menjadi produk digital.
+                  {t("Transformasi ide menjadi produk digital.")}
                 </p>
               </motion.div>
 
@@ -185,10 +184,10 @@ export default function KaryaMahasiswaPage() {
                   <Microscope className="h-6 w-6 text-slate-700" />
                 </div>
 
-                <h3 className="font-bold">Riset Komputasi Terapan</h3>
+                <h3 className="font-bold">{t("Riset Komputasi Terapan")}</h3>
 
                 <p className="mt-2 text-sm text-zinc-600">
-                  Solusi teknologi berbasis penelitian.
+                  {t("Solusi teknologi berbasis penelitian.")}
                 </p>
               </motion.div>
             </div>

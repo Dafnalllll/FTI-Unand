@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Camera, MapPin } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -25,6 +26,8 @@ const images = [
 ];
 
 export default function AkomodasiGallery() {
+  const { t } = useLanguage();
+
   return (
     <div className="space-y-8">
       {/* Gallery header */}
@@ -38,12 +41,12 @@ export default function AkomodasiGallery() {
         <div className="flex items-center gap-2">
           <Camera className="h-5 w-5 text-gray-600" />
           <span className="text-sm font-bold uppercase tracking-widest text-zinc-500">
-            Galeri Hunian
+            {t("Galeri Hunian")}
           </span>
         </div>
 
         <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">
-          3 Foto
+          {t("3 Foto")}
         </span>
       </motion.div>
 
@@ -59,7 +62,7 @@ export default function AkomodasiGallery() {
           <div className="relative h-56 w-full overflow-hidden">
             <Image
               src={image.src}
-              alt={image.label}
+              alt={t(image.label)}
               width={700}
               height={400}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -71,11 +74,11 @@ export default function AkomodasiGallery() {
           <div className="absolute inset-x-4 bottom-4 flex items-center justify-between">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-widest text-gray-200">
-                {image.tag}
+                {t(image.tag)}
               </p>
 
               <p className="mt-0.5 text-lg font-bold text-white">
-                {image.label}
+                {t(image.label)}
               </p>
             </div>
 

@@ -9,6 +9,7 @@ import {
   Utensils,
   type LucideIcon,
 } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -37,6 +38,8 @@ const costs: CostItem[] = [
 ];
 
 export default function EstimasiBiayaCard() {
+  const { t } = useLanguage();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -56,19 +59,18 @@ export default function EstimasiBiayaCard() {
 
         <div>
           <h3 className="text-xl font-bold text-zinc-900 sm:text-2xl">
-            Estimasi Biaya Hidup
+            {t("Estimasi Biaya Hidup")}
           </h3>
 
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-600">
-            Perkiraan bulanan
+            {t("Perkiraan bulanan")}
           </p>
         </div>
       </div>
 
       {/* Description */}
       <p className="relative mt-5 leading-relaxed text-gray-100">
-        Padang dikenal sebagai salah satu kota pendidikan dengan biaya hidup
-        yang relatif terjangkau bagi mahasiswa.
+        {t("Padang dikenal sebagai salah satu kota pendidikan dengan biaya hidup yang relatif terjangkau bagi mahasiswa.")}
       </p>
 
       {/* Cost rows */}
@@ -88,7 +90,7 @@ export default function EstimasiBiayaCard() {
               </span>
 
               <span className="text-sm font-medium text-zinc-600 sm:text-base">
-                {label}
+                {t(label)}
               </span>
             </div>
 
@@ -106,11 +108,11 @@ export default function EstimasiBiayaCard() {
 
           <div>
             <p className="text-sm font-semibold text-gray-600">
-              Kisaran total kebutuhan
+              {t("Kisaran total kebutuhan")}
             </p>
 
             <p className="mt-1 text-sm leading-relaxed text-gray-600">
-              Estimasi keseluruhan biasanya berada di bawah{" "}
+              {t("Estimasi keseluruhan biasanya berada di bawah")}{" "}
               <span className="font-bold text-gray-600">
                 Rp 3,5 juta / bulan
               </span>

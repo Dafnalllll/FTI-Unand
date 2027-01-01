@@ -5,16 +5,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight,ChevronDown } from "lucide-react";
+import { Menu, X, ChevronRight, ChevronDown } from "lucide-react";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { navigation } from "@/data/navigation";
-
+import { useLanguage } from "@/lib/i18n";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const pathname = usePathname();
+  const { t } = useLanguage();
   const close = useCallback(() => setOpen(false), []);
 
   // Close on resize to desktop
@@ -31,19 +32,25 @@ export default function MobileMenu() {
     if (open) {
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
-      document.body.style.touchAction = "none";
     } else {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
-      document.body.style.touchAction = "";
     }
 
     return () => {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
-      document.body.style.touchAction = "";
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, close]);
 
   return (
     <div className="lg:hidden">
@@ -56,7 +63,9 @@ export default function MobileMenu() {
           text-gray-100 hover:bg-slate-100
           transition-colors duration-200
         "
-        aria-label={open ? "Tutup menu" : "Buka menu"}
+        aria-label={open ? t("Tutup menu") : t("Buka menu")}
+        aria-expanded={open}
+        aria-controls="mobile-navigation"
       >
         <AnimatePresence mode="wait" initial={false}>
           {open ? (
@@ -84,63 +93,50 @@ export default function MobileMenu() {
       </button>
 
       {/* ── Overlay ── */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="
-            fixed inset-0 z-40
-            bg-slate-900/20
-            backdrop-blur-sm
-          "
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={close}
-          />
-        )}
-      </AnimatePresence>
-
       {/* ── Menu Panel ── */}
       <AnimatePresence>
         {open && (
           <motion.div
             className="
-            fixed inset-x-3 top-20 z-50
-            bg-gray-600 backdrop-blur-xl
-            border border-slate-200/60
-            rounded-3xl
-            shadow-[0_25px_80px_-20px_rgba(0,0,0,0.18)]
-            overflow-y-auto
-            max-h-[calc(100vh-6rem)]
-            origin-top
+            fixed inset-0 z-60 flex h-dvh w-screen flex-col
+            overflow-hidden bg-gray-700 text-white
           "
-            initial={{ scaleY: 0, opacity: 0 }}
-            animate={{ scaleY: 1, opacity: 1 }}
-            exit={{ scaleY: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("Menu navigasi")}
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex justify-end px-4 pt-4">
-              <button
-                onClick={close}
-                className="
-                w-10 h-10
-                flex items-center justify-center
-                rounded-full
-                bg-slate-100
-                text-slate-600
-                hover:bg-slate-200
-                hover:text-slate-900
-                transition-all duration-200
-              "
-                aria-label="Close Menu"
-              >
-                <X size={18} />
-              </button>
+            <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-[max(env(safe-area-inset-top),1rem)]">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/60">
+                {t("Menu")}
+              </span>
+              <div className="flex items-center gap-3">
+                <LanguageSwitcher />
+                <button
+                  onClick={close}
+                  className="
+                  w-10 h-10
+                  flex items-center justify-center
+                  rounded-full
+                  bg-slate-100
+                  text-slate-600
+                  hover:bg-slate-200
+                  hover:text-slate-900
+                  transition-all duration-200
+                "
+                  aria-label={t("Close Menu")}
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
             {/* Search Bar */}
             <motion.div
-              className="px-6 pt-6 pb-4"
+              className="shrink-0 px-6 pb-4 pt-3"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.3 }}
@@ -156,7 +152,7 @@ export default function MobileMenu() {
                 >
                   <Image
                     src="/icons/Logo FTI 2.webp"
-                    alt="Logo FTI"
+                    alt={t("Logo FTI")}
                     fill
                     className="object-cover"
                   />
@@ -164,26 +160,28 @@ export default function MobileMenu() {
 
                 <div>
                   <h3 className="font-semibold text-black">
-                    Fakultas Teknologi Informasi
+                    {t("Fakultas Teknologi Informasi")}
                   </h3>
 
-                  <p className="text-xs text-white">Universitas Andalas</p>
+                  <p className="text-xs text-white">{t("Universitas Andalas")}</p>
                 </div>
               </div>
-
-              {/* Search Input */}
-              <Input
-                placeholder="Cari di FTI..."
-                className="w-full focus:w-full"
-              />
             </motion.div>
 
             {/* Menu Items */}
-            <nav className="flex flex-col px-6 pb-4">
+            <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-4">
               {navigation.map((item, index) => {
-                const isActive =
-                  pathname === item.href ||
-                  pathname.startsWith(item.href + "/");
+                const isActive = item.href
+                  ? pathname === item.href ||
+                    pathname.startsWith(item.href + "/")
+                  : Boolean(
+                      item.children?.some(
+                        (child) =>
+                          !child.href.startsWith("/#") &&
+                          (pathname === child.href ||
+                            pathname.startsWith(child.href + "/")),
+                      ),
+                    );
 
                 const isExpanded = expanded === item.label;
 
@@ -225,7 +223,7 @@ export default function MobileMenu() {
                             ${isActive ? "bg-white" : "bg-slate-300"}
                           `}
                           />
-                          <span>{item.label}</span>
+                          <span>{t(item.label)}</span>
                         </div>
 
                         <ChevronDown
@@ -260,7 +258,7 @@ export default function MobileMenu() {
                             ${isActive ? "bg-white" : "bg-slate-300"}
                           `}
                           />
-                          <span>{item.label}</span>
+                          <span>{t(item.label)}</span>
                         </div>
 
                         <ChevronRight size={14} />
@@ -312,7 +310,7 @@ export default function MobileMenu() {
                               `}
                               />
 
-                              <span>{child.label}</span>
+                              <span>{t(child.label)}</span>
                             </Link>
                           );
                         })}
@@ -324,8 +322,8 @@ export default function MobileMenu() {
             </nav>
 
             {/* Contact Button */}
-            <div className="px-6 pb-6">
-              <Button>Hubungi Kami</Button>
+            <div className="shrink-0 px-6 pb-[max(env(safe-area-inset-bottom),1.5rem)]">
+              <Button>{t("Hubungi Kami")}</Button>
             </div>
 
             {/* Bottom accent */}

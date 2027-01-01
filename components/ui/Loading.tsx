@@ -10,6 +10,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
+import { useLanguage } from "@/lib/i18n";
 
 const LOGO_SRC = "/icons/Logo FTI 2.webp";
 const RING_SIZE = 320;
@@ -37,6 +38,7 @@ export default function Loading({
   subtitle = "Universitas Andalas",
   fullScreen = true,
 }: LoadingProps) {
+  const { t } = useLanguage();
   const reduceMotion = useReducedMotion();
   const progress = useMotionValue(0);
   const [statusIndex, setStatusIndex] = useState(0);
@@ -79,7 +81,7 @@ export default function Loading({
     <motion.div
       role="status"
       aria-live="polite"
-      aria-label="Memuat konten"
+      aria-label={t("Memuat konten")}
       className={`${containerClass} overflow-hidden bg-white`}
       initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
       exit={
@@ -238,7 +240,7 @@ export default function Loading({
                   <span className="relative block h-full w-full">
                     <Image
                       src={LOGO_SRC}
-                      alt="Logo Fakultas Teknologi Informasi Universitas Andalas"
+                      alt={t("Logo Fakultas Teknologi Informasi Universitas Andalas")}
                       fill
                       sizes="(max-width: 640px) 96px, 112px"
                       className="object-contain"
@@ -270,7 +272,7 @@ export default function Loading({
             }
             transition={{ repeat: Infinity, duration: 3.5, ease: "linear" }}
           >
-            {label.split("").map((char, index) => (
+            {t(label).split("").map((char, index) => (
               <motion.span
                 key={index}
                 className="inline-block"
@@ -292,7 +294,7 @@ export default function Loading({
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.6 }}
           >
-            {subtitle}
+            {t(subtitle)}
           </motion.p>
         </div>
 
@@ -307,7 +309,7 @@ export default function Loading({
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3 }}
             >
-              {STATUS_MESSAGES[statusIndex]}
+              {t(STATUS_MESSAGES[statusIndex])}
             </motion.p>
           </AnimatePresence>
         </div>

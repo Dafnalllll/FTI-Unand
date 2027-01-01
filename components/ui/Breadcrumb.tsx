@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 interface BreadcrumbItem {
   label: string;
@@ -13,9 +14,11 @@ interface BreadcrumbProps {
 }
 
 export default function Breadcrumb({ items }: BreadcrumbProps) {
+  const { t } = useLanguage();
+
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={t("Breadcrumb")}
       className="
       hidden md:inline-flex
       flex-wrap items-center
@@ -46,11 +49,11 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
                 href={item.href}
                 className="text-sm font-medium text-slate-600 transition-colors hover:text-primary"
               >
-                {item.label}
+                {t(item.label)}
               </Link>
             ) : (
               <span className="text-sm font-semibold text-primary">
-                {item.label}
+                {t(item.label)}
               </span>
             )}
           </div>

@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 interface FooterLinkProps {
   href: string;
@@ -8,6 +11,8 @@ interface FooterLinkProps {
 }
 
 export default function FooterLink({ href, label, isChild = false, }: FooterLinkProps) {
+  const { t } = useLanguage();
+
   return (
     <Link
       href={href}
@@ -30,7 +35,7 @@ export default function FooterLink({ href, label, isChild = false, }: FooterLink
       "
       />
 
-      <span>{label}</span>
+      <span>{t(label)}</span>
 
       <span
         className="

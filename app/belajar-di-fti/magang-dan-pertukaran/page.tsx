@@ -4,10 +4,13 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import MagangPertukaranSection from "@/components/sections/Belajar/MagangPertukaran";
+import { useLanguage } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function MagangPertukaranPage() {
+  const { t } = useLanguage();
+
   return (
     <main className="relative overflow-hidden">
       {/* Breadcrumb */}
@@ -39,7 +42,7 @@ export default function MagangPertukaranPage() {
               <div className="overflow-hidden rounded-4xl border-8 border-gray-100 shadow-[0_25px_60px_rgba(0,0,0,0.18)]">
                 <Image
                   src="/images/belajar-fti/magang-hero.jpg"
-                  alt="Program Magang Mahasiswa"
+                  alt={t("Program Magang Mahasiswa")}
                   width={900}
                   height={650}
                   className="h-full w-full object-cover"
@@ -59,23 +62,20 @@ export default function MagangPertukaranPage() {
               className="order-2"
             >
               <span className="text-sm font-bold uppercase tracking-[0.35em] text-indigo-700">
-                Pengalaman Global & Industri
+                {t("Pengalaman Global & Industri")}
               </span>
 
               <h1 className="mt-4 text-4xl font-extrabold leading-tight text-zinc-800 md:text-6xl">
-                Perluas Pengalaman di Tingkat Nasional dan Internasional
+                {t("Perluas Pengalaman di Tingkat Nasional dan Internasional")}
               </h1>
 
               <div className="mt-8 space-y-6 text-lg leading-relaxed text-zinc-600">
                 <p>
-                  FTI menghadirkan berbagai program magang, kerja sama industri,
-                  pertukaran mahasiswa, dan aktivitas akademik internasional.
+                  {t("FTI menghadirkan berbagai program magang, kerja sama industri, pertukaran mahasiswa, dan aktivitas akademik internasional.")}
                 </p>
 
                 <p>
-                  Mahasiswa dapat mengembangkan pengalaman profesional,
-                  memperluas relasi, dan meningkatkan wawasan global untuk dunia
-                  kerja.
+                  {t("Mahasiswa dapat mengembangkan pengalaman profesional, memperluas relasi, dan meningkatkan wawasan global untuk dunia kerja.")}
                 </p>
               </div>
             </motion.div>

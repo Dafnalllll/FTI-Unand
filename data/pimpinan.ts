@@ -1,7 +1,7 @@
 export const pimpinanData = [
   {
     id: 1,
-    nama: "Dr. Eng. Rian Febrian, MT",
+    nama: "Dr. Eng. Rian Ferdian, MT",
     jabatan: "Wakil Dekan I",
     foto: "/images/struktur/wadek 1.webp",
   },

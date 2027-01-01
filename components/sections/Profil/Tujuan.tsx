@@ -9,6 +9,7 @@ import {
   Users,
 } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { useLanguage } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -36,6 +37,7 @@ const tujuan = [
 ];
 
 export default function Tujuan() {
+  const { t } = useLanguage();
   return (
     <section
       id="tujuan"
@@ -98,7 +100,7 @@ export default function Tujuan() {
                 </div>
 
                 <p className="relative leading-relaxed text-slate-600">
-                  {item.text}
+                  {t(item.text)}
                 </p>
               </motion.div>
             );

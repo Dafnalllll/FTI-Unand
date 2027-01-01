@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { Home, RotateCcw } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 /**
  * Action buttons for the 404 page.
@@ -9,6 +10,7 @@ import { Home, RotateCcw } from "lucide-react";
  */
 export default function NotFoundActions() {
   const router = useRouter();
+  const { t } = useLanguage();
 
   const handleGoHome = () => {
     router.push("/");
@@ -36,7 +38,7 @@ export default function NotFoundActions() {
           size={17}
           className="transition-transform duration-200 group-hover:-translate-x-0.5"
         />
-        Kembali ke Beranda
+        {t("Kembali ke Beranda")}
       </button>
 
       <button
@@ -54,7 +56,7 @@ export default function NotFoundActions() {
           size={16}
           className="transition-transform duration-500 group-hover:-rotate-180"
         />
-        Muat Ulang Halaman
+        {t("Muat Ulang Halaman")}
       </button>
     </div>
   );

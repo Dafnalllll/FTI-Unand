@@ -9,6 +9,7 @@ import {
   MapPin,
   type LucideIcon,
 } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -26,6 +27,8 @@ const options: AccommodationOption[] = [
 ];
 
 export default function OpsiAkomodasiCard() {
+  const { t } = useLanguage();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -48,18 +51,18 @@ export default function OpsiAkomodasiCard() {
 
         <div>
           <h3 className="text-xl font-bold text-zinc-900 sm:text-2xl">
-            Opsi Akomodasi
+            {t("Opsi Akomodasi")}
           </h3>
 
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-600">
-            Hunian sekitar kampus
+            {t("Hunian sekitar kampus")}
           </p>
         </div>
       </div>
 
       {/* Description */}
       <p className="relative mt-5 leading-relaxed text-gray-100">
-        Berbagai pilihan hunian tersedia di sekitar kawasan kampus.
+        {t("Berbagai pilihan hunian tersedia di sekitar kawasan kampus.")}
       </p>
 
       {/* Option chips */}
@@ -75,7 +78,7 @@ export default function OpsiAkomodasiCard() {
             className="group/chip cursor-pointer inline-flex items-center gap-2 rounded-full border border-gray-100 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 shadow-sm transition-colors duration-300 hover:border-gray-500 hover:bg-gray-500 hover:text-white"
           >
             <Icon className="h-4 w-4 text-gray-400 transition-colors duration-300 group-hover/chip:text-white" />
-            {name}
+            {t(name)}
           </motion.span>
         ))}
       </div>
@@ -85,8 +88,7 @@ export default function OpsiAkomodasiCard() {
         <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-gray-500" />
 
         <p className="text-sm leading-relaxed text-gray-600">
-          Tips: Kunjungi langsung kawasan sekitar kampus untuk survei harga dan
-          kondisi kost sebelum memutuskan.
+          {t("Tips: Kunjungi langsung kawasan sekitar kampus untuk survei harga dan kondisi kost sebelum memutuskan.")}
         </p>
       </div>
     </motion.div>

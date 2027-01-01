@@ -15,6 +15,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import "swiper/css";
 import "swiper/css/pagination";
+import { useLanguage } from "@/lib/i18n";
 
 function DosenSection({
   title,
@@ -24,11 +25,12 @@ function DosenSection({
   data: typeof dosenData;
 }) {
   const swiperRef = useRef<SwiperType | null>(null);
+  const { t } = useLanguage();
 
   return (
     <div className="mt-24">
       <h2 className="mb-10 text-center text-3xl font-bold text-slate-900">
-        {title}
+        {t(title)}
       </h2>
 
       {/* ================= MOBILE ================= */}

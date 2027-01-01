@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { MagangItem } from "@/data/magang";
+import { useLanguage } from "@/lib/i18n";
 
 interface LowonganCardProps {
   item: MagangItem;
@@ -10,6 +11,8 @@ interface LowonganCardProps {
 }
 
 export default function LowonganCard({ item }: LowonganCardProps) {
+  const { t } = useLanguage();
+
   return (
     <motion.div
       layout
@@ -36,7 +39,7 @@ export default function LowonganCard({ item }: LowonganCardProps) {
       <div className="flex h-20 items-center justify-center">
         <Image
           src={item.logo}
-          alt={item.alt}
+          alt={t(item.alt)}
           width={180}
           height={80}
           className="max-h-16 w-auto object-contain"
@@ -56,10 +59,10 @@ export default function LowonganCard({ item }: LowonganCardProps) {
             text-slate-800
           "
         >
-          {item.title}
+          {t(item.title)}
         </h3>
 
-        <p className="mt-2 text-slate-500">{item.location}</p>
+        <p className="mt-2 text-slate-500">{t(item.location)}</p>
       </div>
 
       {/* Tags */}
@@ -75,7 +78,7 @@ export default function LowonganCard({ item }: LowonganCardProps) {
             text-green-700
           "
         >
-          {item.type}
+          {t(item.type)}
         </span>
 
         <span
@@ -88,7 +91,7 @@ export default function LowonganCard({ item }: LowonganCardProps) {
             font-semibold
           "
         >
-          {item.duration}
+          {t(item.duration)}
         </span>
 
         {item.mode && (
@@ -102,7 +105,7 @@ export default function LowonganCard({ item }: LowonganCardProps) {
               font-semibold
             "
           >
-            {item.mode}
+            {t(item.mode)}
           </span>
         )}
       </div>
@@ -112,9 +115,9 @@ export default function LowonganCard({ item }: LowonganCardProps) {
 
       {/* Closing Date */}
       <p className="text-sm">
-        Penutupan:
+        {t("Penutupan")}:
         <span className="ml-1 font-semibold text-red-600">
-          {item.closingDate}
+          {t(item.closingDate)}
         </span>
       </p>
 
@@ -134,7 +137,7 @@ export default function LowonganCard({ item }: LowonganCardProps) {
           cursor-pointer
         "
       >
-        Lihat Detail →
+        {t("Lihat Detail")} →
       </button>
     </motion.div>
   );

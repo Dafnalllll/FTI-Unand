@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { ComponentType } from "react";
+import { useLanguage } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -26,6 +27,7 @@ interface TimelineItemProps {
 }
 
 export default function TimelineItem({ item, index }: TimelineItemProps) {
+  const { t } = useLanguage();
   const Icon = item.icon;
   const reversed = item.align === "right";
 
@@ -44,7 +46,7 @@ export default function TimelineItem({ item, index }: TimelineItemProps) {
         <div className="cursor-pointer relative h-40 w-40 overflow-hidden rounded-full border-8 border-white shadow-[0_12px_40px_rgba(0,0,0,0.15)] transition-transform duration-500 hover:scale-105 md:h-52 md:w-52">
           <Image
             src={item.image}
-            alt={item.title}
+            alt={t(item.title)}
             fill
             className="object-cover"
           />
@@ -78,11 +80,11 @@ export default function TimelineItem({ item, index }: TimelineItemProps) {
                 </span>
 
                 <h2 className="mt-1 text-xl font-bold text-zinc-900 sm:text-2xl md:text-3xl">
-                  {item.title}
+                  {t(item.title)}
                 </h2>
 
                 <p className="mt-2 text-sm leading-relaxed text-zinc-600 sm:text-base">
-                  {item.description}
+                  {t(item.description)}
                 </p>
               </div>
             </div>
@@ -113,7 +115,7 @@ export default function TimelineItem({ item, index }: TimelineItemProps) {
                 lg:min-w-42.5
             "
             >
-              Selengkapnya
+              {t("Selengkapnya")}
               <ArrowRight
                 className="
                 h-4

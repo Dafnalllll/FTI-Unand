@@ -12,6 +12,10 @@ interface LayoutContentProps {
 export default function LayoutContent({ children }: LayoutContentProps) {
   const pathname = usePathname();
 
+  if (pathname.startsWith("/admin")) {
+    return <>{children}</>;
+  }
+
   const hiddenFooterRoutes = ["/not-found"];
 
   const hideFooter = hiddenFooterRoutes.includes(pathname);

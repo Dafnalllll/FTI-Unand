@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FilterTransition } from "@/components/ui/FilterPills";
 import SectionTitle from "@/components/ui/SectionTitle";
 import LowonganCard from "@/components/card/lowongan";
 import LowonganFilter, {
@@ -8,10 +9,12 @@ import LowonganFilter, {
 } from "@/components/sections/Belajar/LowonganFilter";
 import Pagination from "@/components/ui/Pagination";
 import { magangData } from "@/data/magang";
+import { useLanguage } from "@/lib/i18n";
 
 const ITEMS_PER_PAGE = 6;
 
 export default function MagangPertukaranSection() {
+  const { t } = useLanguage();
   const [activeType, setActiveType] = useState<FilterType>("Semua");
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("");
@@ -23,7 +26,7 @@ export default function MagangPertukaranSection() {
     const query = search.trim().toLowerCase();
     const matchesSearch =
       query === "" ||
-      item.title.toLowerCase().includes(query) ||
+      t(item.title).toLowerCase().includes(query) ||
       item.company.toLowerCase().includes(query) ||
       item.location.toLowerCase().includes(query);
 
@@ -60,9 +63,9 @@ export default function MagangPertukaranSection() {
     <section className="relative py-24">
       <div className="mx-auto max-w-7xl px-6">
         <SectionTitle
-          badge="Peluang Mahasiswa"
-          title="Magang dan Pertukaran Mahasiswa"
-          subtitle="Temukan berbagai peluang pengembangan diri melalui program magang industri, pertukaran mahasiswa, dan kerja sama internasional."
+          badge={t("Peluang Mahasiswa")}
+          title={t("Magang dan Pertukaran Mahasiswa")}
+          subtitle={t("Temukan berbagai peluang pengembangan diri melalui program magang industri, pertukaran mahasiswa, dan kerja sama internasional.")}
         />
 
         <div className="mt-16 rounded-4xl border border-gray-200 p-6 ">
@@ -76,11 +79,15 @@ export default function MagangPertukaranSection() {
           />
 
           <div className="mt-14">
-            <div className="grid gap-8 lg:grid-cols-3">
-              {paginatedList.map((item, index) => (
-                <LowonganCard key={item.id} item={item} index={index} />
-              ))}
-            </div>
+            <FilterTransition
+              transitionKey={`${activeType}-${location}-${search.trim()}-${currentPage}`}
+            >
+              <div className="grid gap-8 lg:grid-cols-3">
+                {paginatedList.map((item, index) => (
+                  <LowonganCard key={item.id} item={item} index={index} />
+                ))}
+              </div>
+            </FilterTransition>
           </div>
 
           <Pagination

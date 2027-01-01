@@ -1,5 +1,46 @@
 @import "tailwindcss";
 
+@keyframes prodi-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes prodi-counter-orbit {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes prodi-counter-orbit-centered {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(-360deg);
+  }
+}
+
+.prodi-orbit {
+  animation: prodi-orbit 28s linear infinite;
+}
+
+.prodi-counter-orbit {
+  animation: prodi-counter-orbit 28s linear infinite;
+}
+
+.prodi-counter-orbit-centered {
+  animation: prodi-counter-orbit-centered 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prodi-orbit,
+  .prodi-counter-orbit,
+  .prodi-counter-orbit-centered {
+    animation-play-state: paused;
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -54,7 +95,7 @@ body {
 
   color: #171717;
 
-  font-family: var(--font-jakarta);
+  font-family: var(--font-inter), Arial, sans-serif;
 
   overflow-x: clip;
 }

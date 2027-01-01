@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 type PageItem = number | "left-ellipsis" | "right-ellipsis";
 
@@ -72,6 +73,8 @@ export default function Pagination({
   siblingCount = 1,
   className = "",
 }: PaginationProps) {
+  const { t } = useLanguage();
+
   if (totalPages <= 1) return null;
 
   const pageItems = buildPageItems(currentPage, totalPages, siblingCount);
@@ -83,13 +86,13 @@ export default function Pagination({
 
   return (
     <nav
-      aria-label="Navigasi halaman"
+      aria-label={t("Navigasi halaman")}
       className={`flex flex-wrap items-center justify-center gap-2 ${className}`}
     >
       {/* Previous */}
       <button
         type="button"
-        aria-label="Halaman sebelumnya"
+        aria-label={t("Halaman sebelumnya")}
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
         className={`${BASE_BUTTON_CLASS} h-11 w-11 ${IDLE_BUTTON_CLASS} ${DISABLED_BUTTON_CLASS}`}
@@ -117,7 +120,7 @@ export default function Pagination({
           <button
             key={item}
             type="button"
-            aria-label={`Halaman ${item}`}
+            aria-label={`${t("Halaman")} ${item}`}
             aria-current={isActive ? "page" : undefined}
             onClick={() => handlePageChange(item)}
             className={`${BASE_BUTTON_CLASS} h-10 w-10 text-sm font-semibold ${
@@ -134,7 +137,7 @@ export default function Pagination({
       {/* Next */}
       <button
         type="button"
-        aria-label="Halaman berikutnya"
+        aria-label={t("Halaman berikutnya")}
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         className={`${BASE_BUTTON_CLASS} h-11 w-11 ${IDLE_BUTTON_CLASS} ${DISABLED_BUTTON_CLASS}`}

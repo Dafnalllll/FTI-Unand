@@ -8,10 +8,12 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import SejarahCard from "@/components/card/sejarah";
 
 import { sejarahData } from "@/data/sejarah";
+import { useLanguage } from "@/lib/i18n";
 
 /* ---------------- Section ---------------- */
 
 export default function Sejarah() {
+  const { t } = useLanguage();
   const timelineRef = useRef<HTMLDivElement>(null);
 
   // Garis yang terisi mengikuti progres scroll
@@ -47,13 +49,11 @@ export default function Sejarah() {
         >
           <span className="absolute inset-y-0 left-0 w-1 bg-linear-to-b from-slate-800 via-slate-400 to-gray-400" />
           <p className="text-center leading-relaxed text-slate-600 md:text-lg">
-            Fakultas Teknologi Informasi Universitas Andalas resmi berdiri pada{" "}
+            {t("Fakultas Teknologi Informasi Universitas Andalas resmi berdiri pada")}{" "}
             <span className="font-semibold text-slate-900">
-              16 Oktober 2012
+              {t("16 Oktober 2012")}
             </span>{" "}
-            sebagai hasil penggabungan Program Studi Teknik Komputer dan Program
-            Studi Sistem Informasi yang sebelumnya berada di fakultas berbeda
-            dalam lingkungan Universitas Andalas.
+            {t("sebagai hasil penggabungan Program Studi Teknik Komputer dan Program Studi Sistem Informasi yang sebelumnya berada di fakultas berbeda dalam lingkungan Universitas Andalas.")}
           </p>
         </motion.div>
 

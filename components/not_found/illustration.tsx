@@ -3,12 +3,17 @@
  * Pure SVG + SMIL animations (bobbing, blinking, spinning gear,
  * scanning magnifier, twinkling sparkles). No JS or global CSS needed.
  */
+"use client";
+
+import { useLanguage } from "@/lib/i18n";
+
 export default function NotFoundIllustration() {
+  const { t } = useLanguage();
   return (
     <svg
       viewBox="0 0 420 320"
       role="img"
-      aria-label="Ilustrasi dokumen hilang dengan kaca pembesar"
+      aria-label={t("Ilustrasi dokumen hilang dengan kaca pembesar")}
       className="w-full h-auto select-none"
     >
       {/* Ground shadow */}

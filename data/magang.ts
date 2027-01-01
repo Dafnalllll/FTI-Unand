@@ -11,6 +11,40 @@ export interface MagangItem {
   closingDate: string;
 }
 
+export interface MagangQuote {
+  quote: string;
+  author: string;
+  title: string;
+}
+
+export const magangQuotes: MagangQuote[] = [
+  {
+    quote: "The only way to do great work is to love what you do.",
+    author: "Steve Jobs",
+    title: "Co-founder and former CEO of Apple",
+  },
+  {
+    quote: "Education is the most powerful weapon which you can use to change the world.",
+    author: "Nelson Mandela",
+    title: "Former President of South Africa",
+  },
+  {
+    quote: "Anyone who has never made a mistake has never tried anything new.",
+    author: "Albert Einstein",
+    title: "Theoretical physicist",
+  },
+  {
+    quote: "Nothing in life is to be feared; it is only to be understood.",
+    author: "Marie Curie",
+    title: "Physicist and chemist",
+  },
+  {
+    quote: "Nothing will work unless you do.",
+    author: "Maya Angelou",
+    title: "Poet and civil rights activist",
+  },
+];
+
 export const magangData: MagangItem[] = [
   {
     id: 1,

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { pimpinanData } from "@/data/pimpinan";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/lib/i18n";
 
 interface StrukturCardProps {
   item: (typeof pimpinanData)[number];
@@ -14,6 +15,8 @@ export default function StrukturCard({
   item,
   index,
 }: StrukturCardProps) {
+  const { t } = useLanguage();
+
   return (
     <motion.article
       initial={{
@@ -99,7 +102,7 @@ export default function StrukturCard({
           text-gray-700
         "
       >
-        {item.jabatan}
+        {t(item.jabatan)}
       </p>
     </motion.article>
   );

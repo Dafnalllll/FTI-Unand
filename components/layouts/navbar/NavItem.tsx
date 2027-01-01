@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 interface NavItemProps {
   href?: string;
@@ -16,6 +17,7 @@ interface NavItemProps {
 export default function NavItem({ href, label, children }: NavItemProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { t } = useLanguage();
 
   const scrollToSection = (id: string) => {
     const section = document.getElementById(id);
@@ -35,7 +37,13 @@ export default function NavItem({ href, label, children }: NavItemProps) {
 
   const isActive = href
     ? pathname === href || pathname.startsWith(href + "/")
-    : false;
+    : Boolean(
+        children?.some(
+          (child) =>
+            !child.href.startsWith("/#") &&
+            (pathname === child.href || pathname.startsWith(child.href + "/")),
+        ),
+      );
 
   return (
     <div className="relative group">
@@ -49,7 +57,7 @@ export default function NavItem({ href, label, children }: NavItemProps) {
             ${isActive ? "text-gray-400" : "text-gray-100"}
           `}
         >
-          <span>{label}</span>
+          <span>{t(label)}</span>
 
           {children && (
             <ChevronDown
@@ -70,14 +78,15 @@ export default function NavItem({ href, label, children }: NavItemProps) {
         </Link>
       ) : (
         <div
-          className="
+          className={`
             relative flex items-center gap-1
             text-[14px] font-medium
-            text-gray-100
+            transition-colors duration-300
             cursor-pointer
-          "
+            ${isActive ? "text-gray-400" : "text-gray-100"}
+          `}
         >
-          <span>{label}</span>
+          <span>{t(label)}</span>
 
           {children && (
             <ChevronDown
@@ -85,6 +94,16 @@ export default function NavItem({ href, label, children }: NavItemProps) {
               className="transition-transform duration-300 group-hover:rotate-180"
             />
           )}
+
+          <span
+            className={`
+              absolute -bottom-1 left-0 h-0.5
+              rounded-full
+              bg-gray-400
+              transition-all duration-300 ease-out
+              ${isActive ? "w-full" : "w-0 group-hover:w-full"}
+            `}
+          />
         </div>
       )}
 
@@ -145,7 +164,7 @@ export default function NavItem({ href, label, children }: NavItemProps) {
                 cursor-pointer
               "
             >
-              {child.label}
+              {t(child.label)}
             </button>
           ))}
         </div>

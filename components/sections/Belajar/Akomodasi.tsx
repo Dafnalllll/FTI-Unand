@@ -12,7 +12,7 @@ export default function AkomodasiSection() {
           <EstimasiBiayaCard />
           <OpsiAkomodasiCard />
         </div>
-
+    
         <AkomodasiGallery />
       </div>
     </div>

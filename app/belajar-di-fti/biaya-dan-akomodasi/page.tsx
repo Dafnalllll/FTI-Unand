@@ -7,6 +7,7 @@ import { ArrowDown, MapPin } from "lucide-react";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SectionTitle from "@/components/ui/SectionTitle";
 import AkomodasiSection from "@/components/sections/Belajar/Akomodasi";
+import { useLanguage } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -23,6 +24,7 @@ const fadeUp: Variants = {
 };
 
 export default function BiayaAkomodasiPage() {
+  const { t } = useLanguage();
   const scrollToSection = () => {
     const section = document.getElementById("akomodasi-section");
 
@@ -58,31 +60,28 @@ export default function BiayaAkomodasiPage() {
               variants={fadeUp}
               className="inline-block rounded-full border  bg-gray-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gray-600 "
             >
-              Kehidupan Mahasiswa
+              {t("Kehidupan Mahasiswa")}
             </motion.span>
 
             <motion.h1
               variants={fadeUp}
               className="mt-5 text-4xl font-extrabold leading-tight text-zinc-900 md:text-6xl"
             >
-              Persiapan Kehidupan Kuliah di FTI
+              {t("Persiapan Kehidupan Kuliah di FTI")}
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               className="mt-6 text-lg leading-relaxed text-zinc-600"
             >
-              Menjadi mahasiswa rantau memerlukan perencanaan finansial yang
-              baik. Halaman ini menyediakan informasi biaya hidup, tempat
-              tinggal, serta transportasi yang dapat membantu mahasiswa baru.
+              {t("Menjadi mahasiswa rantau memerlukan perencanaan finansial yang baik. Halaman ini menyediakan informasi biaya hidup, tempat tinggal, serta transportasi yang dapat membantu mahasiswa baru.")}
             </motion.p>
 
             <motion.p
               variants={fadeUp}
               className="mt-4 text-lg leading-relaxed text-zinc-600"
             >
-              Informasi disusun untuk memberikan gambaran awal mengenai
-              kebutuhan selama masa perkuliahan di kawasan Limau Manis.
+              {t("Informasi disusun untuk memberikan gambaran awal mengenai kebutuhan selama masa perkuliahan di kawasan Limau Manis.")}
             </motion.p>
 
             <motion.button
@@ -92,7 +91,7 @@ export default function BiayaAkomodasiPage() {
               whileTap={{ scale: 0.97 }}
               className="group mt-8 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl cursor-pointer"
             >
-              Lihat Informasi
+              {t("Lihat Informasi")}
               <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
             </motion.button>
           </motion.div>
@@ -111,7 +110,7 @@ export default function BiayaAkomodasiPage() {
             >
               <Image
                 src="/images/kehidupan-mahasiswa/akomodasi-hero.jpg"
-                alt="Biaya Akomodasi"
+                alt={t("Biaya Akomodasi")}
                 width={800}
                 height={500}
                 className="h-85 w-full object-cover lg:h-107.5"
@@ -136,7 +135,7 @@ export default function BiayaAkomodasiPage() {
                 </p>
 
                 <p className="text-sm font-bold text-zinc-800">
-                  Biaya Hidup Terjangkau
+                  {t("Biaya Hidup Terjangkau")}
                 </p>
               </div>
             </motion.div>

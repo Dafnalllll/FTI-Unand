@@ -10,37 +10,37 @@ import VisiMisi from "@/components/sections/Profil/VisiMisi";
 import Tujuan from "@/components/sections/Profil/Tujuan";
 import Sejarah from "@/components/sections/Profil/Sejarah";
 import Struktur from "@/components/sections/Profil/Struktur";
+import { useLanguage } from "@/lib/i18n";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const TITLE_LINES = ["Membentuk Generasi Unggul", "di Era Digital."];
 
 const SCROLL_INDICATOR = {
   x: 0,
   y: -85,
 };
 
-const DESCRIPTION =
-  "Fakultas Teknologi Informasi hadir untuk menjawab tantangan masa depan melalui inovasi, riset teknologi mutakhir, dan ekosistem pendidikan berstandar global.";
-
 export default function Home() {
+  const { t } = useLanguage();
   const [typedText, setTypedText] = useState("");
 
   useEffect(() => {
+    const description = t(
+      "Fakultas Teknologi Informasi hadir untuk menjawab tantangan masa depan melalui inovasi, riset teknologi mutakhir, dan ekosistem pendidikan berstandar global.",
+    );
     let index = 0;
 
     const interval = setInterval(() => {
-      setTypedText(DESCRIPTION.slice(0, index + 1));
+      setTypedText(description.slice(0, index + 1));
 
       index++;
 
-      if (index >= DESCRIPTION.length) {
+      if (index >= description.length) {
         clearInterval(interval);
       }
     }, 25);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [t]);
 
   return (
     <main className="relative min-h-screen overflow-hidden">
@@ -82,7 +82,10 @@ export default function Home() {
             {/* LEFT CONTENT */}
             <div className="max-w-2xl text-center lg:text-left">
               <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-900 md:text-6xl lg:text-7xl">
-                {TITLE_LINES.map((line, index) => (
+                {[
+                  t("Membentuk Generasi Unggul"),
+                  t("di Era Digital."),
+                ].map((line, index) => (
                   <span key={line} className="block overflow-hidden pb-1">
                     <motion.span
                       className="block"
@@ -162,7 +165,7 @@ export default function Home() {
                     hover:bg-slate-800
                   "
                 >
-                  Telusuri FTI
+                  {t("Telusuri FTI")}
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
 
@@ -183,7 +186,7 @@ export default function Home() {
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100">
                     <Play className="h-3.5 w-3.5 fill-current" />
                   </span>
-                  Video Profil
+                  {t("Video Profil")}
                 </a>
               </motion.div>
             </div>
@@ -224,7 +227,7 @@ export default function Home() {
           }}
         >
           <span className="text-[12px] font-medium uppercase tracking-[0.25em]">
-            Scroll
+            {t("Scroll")}
           </span>
 
           <motion.div

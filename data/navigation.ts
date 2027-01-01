@@ -26,11 +26,14 @@ export const navigation = [
         label: "Struktur",
         href: "/#struktur",
       },
+      {
+        label: "PPID",
+        href: "/profil/ppid",
+      }
     ],
   },
   {
     label: "SDM",
-    href: ROUTES.SDM,
     children: [
       {
         label: "Pimpinan",
@@ -66,8 +69,6 @@ export const navigation = [
   },
   {
     label: "Akademik",
-    href: ROUTES.AKADEMIK,
-
     children: [
       {
         label: "Kalender",
@@ -91,7 +92,6 @@ export const navigation = [
   },
   {
     label: "Layanan",
-    href: ROUTES.LAYANAN,
     children: [
       {
         label: "Kemahasiswaan",
@@ -117,15 +117,14 @@ export const navigation = [
   },
   {
     label: "Lainnya",
-    href: ROUTES.LAIN,
     children: [
       {
         label: "Galeri",
-        href: "/lainnya/galeri",
+        href: ROUTES.GALERI,
       },
       {
         label: "Berita",
-        href: "/lainnya/berita",
+        href: ROUTES.BERITA,
       },
     ],
   },

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useLanguage } from "@/lib/i18n";
 
 interface KaryaProps {
   title: string;
@@ -20,6 +21,7 @@ export default function Karya({
   total,
 }: KaryaProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <motion.div
@@ -47,7 +49,7 @@ export default function Karya({
       <div className="relative h-128 overflow-hidden">
         <Image
           src={image}
-          alt={title}
+          alt={t(title)}
           fill
           className="
             object-cover
@@ -103,7 +105,7 @@ export default function Karya({
             backdrop-blur-md
           "
         >
-          {badge}
+          {t(badge)}
         </div>
 
         <h3
@@ -118,7 +120,7 @@ export default function Karya({
             group-hover:-translate-y-2
         "
         >
-          {title}
+          {t(title)}
         </h3>
 
         <div
@@ -146,11 +148,11 @@ export default function Karya({
             group-hover:translate-y-0
           `}
           >
-            {description}
+            {t(description)}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <span className="text-sm font-semibold">{total}</span>
+            <span className="text-sm font-semibold">{t(total)}</span>
 
             <button
               className={`
@@ -171,7 +173,7 @@ export default function Karya({
               group-hover:translate-x-1
             `}
             >
-              Lihat Detail →
+              {t("Lihat Detail")} →
             </button>
           </div>
         </div>

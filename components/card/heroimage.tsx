@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/lib/i18n";
 
 const BACKGROUNDS = [
   {
@@ -20,6 +21,7 @@ const SLIDE_DURATION = 7000;
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function HeroImage() {
+  const { t } = useLanguage();
   const [activeSlide, setActiveSlide] = useState(0);
 
   const [mousePosition, setMousePosition] = useState({
@@ -263,11 +265,11 @@ export default function HeroImage() {
         "
       >
         <p className="text-sm font-medium text-slate-500">
-          Fakultas Teknologi Informasi
+          {t("Fakultas Teknologi Informasi")}
         </p>
 
         <h3 className="mt-1 text-xl font-bold text-slate-900">
-          Universitas Andalas
+          {t("Universitas Andalas")}
         </h3>
       </motion.div>
     </div>
