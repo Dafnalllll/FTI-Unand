@@ -8,7 +8,7 @@ import {
   Briefcase,
   BookOpen,
   Globe,
-  Sparkles,
+  BadgeCheck,
   ArrowUpRight,
 } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
@@ -24,7 +24,6 @@ const programsList = [
     icon: GraduationCap,
     badge: "Akademik Utama",
     href: "/prodi",
-    accent: "from-blue-500 to-indigo-600",
     features: ["Teknik Komputer", "Sistem Informasi", "Informatika"],
   },
   {
@@ -34,7 +33,6 @@ const programsList = [
     icon: Award,
     badge: "Finansial",
     href: "/program/beasiswa",
-    accent: "from-emerald-500 to-teal-600",
     features: [
       "KIP-Kuliah / Bidikmisi",
       "Beasiswa Mitra Industri",
@@ -48,17 +46,15 @@ const programsList = [
     icon: Briefcase,
     badge: "Karier & Industri",
     href: "/program/magang",
-    accent: "from-amber-500 to-orange-600",
     features: ["Magang Industri", "Studi Independen", "Kampus Mengajar"],
   },
   {
     title: "Sertifikasi & Kompetensi",
     description:
       "Pelatihan dan fasilitas uji kompetensi berstandar industri internasional untuk membekali mahasiswa dengan sertifikat keahlian profesional.",
-    icon: Sparkles,
+    icon: BadgeCheck,
     badge: "Profesional",
     href: "/belajar-di-fti/apa-yang-dipelajari",
-    accent: "from-violet-500 to-purple-600",
     features: ["Sertifikasi Internasional", "Pelatihan IT", "Bootcamp Skill"],
   },
   {
@@ -68,7 +64,6 @@ const programsList = [
     icon: Globe,
     badge: "Global",
     href: "/belajar-di-fti/magang-dan-pertukaran",
-    accent: "from-cyan-500 to-blue-600",
 
     features: [
       "IISMA / Pertukaran Global",
@@ -83,7 +78,6 @@ const programsList = [
     icon: BookOpen,
     badge: "Riset & Inovasi",
     href: "/belajar-di-fti/karya-mahasiswa",
-    accent: "from-rose-500 to-pink-600",
     features: ["Inkubator Startup", "PKM & Kompetisi IT", "Pameran Karya"],
   },
 ];
@@ -94,7 +88,7 @@ export default function ProgramPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-transparent">
       {/* Background decorations */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_20%,rgba(59,130,246,0.08),transparent_40%),radial-gradient(ellipse_at_10%_90%,rgba(99,102,241,0.08),transparent_35%)]" />
+      <div className="absolute inset-0 -z-10 " />
 
       <section className="relative px-5 pb-20 pt-24 sm:px-8 sm:pb-32 sm:pt-32 lg:px-10">
         <div className="container mx-auto">
@@ -124,7 +118,7 @@ export default function ProgramPage() {
                 >
                   <Link
                     href={prog.href}
-                    className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-slate-500/20 bg-white/60 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-slate-500/40 hover:shadow-xl sm:p-8"
+                    className="group relative flex h-full flex-col justify-between overflow-hidden  p-7  transition-all duration-300 hover:-translate-y-1  sm:p-8"
                   >
                     <div
                       className={`pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-3xl transition-transform duration-500 group-hover:scale-125`}
@@ -133,7 +127,7 @@ export default function ProgramPage() {
                     <div>
                       <div className="flex items-center justify-between">
                         <div
-                          className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br ${prog.accent} text-white shadow-md`}
+                          className={`flex h-14 w-14 items-center justify-center text-white `}
                         >
                           <Icon size={26} strokeWidth={1.8} />
                         </div>
@@ -142,7 +136,7 @@ export default function ProgramPage() {
                         </span>
                       </div>
 
-                      <h3 className="mt-6 text-2xl font-extrabold tracking-tight text-slate-900 group-hover:text-blue-900 transition-colors">
+                      <h3 className="mt-6 text-2xl font-extrabold tracking-tight text-slate-900 group-hover:text-gray-700 transition-colors">
                         {t(prog.title)}
                       </h3>
 
@@ -189,7 +183,7 @@ export default function ProgramPage() {
                 <span className="inline-block py-1 text-xs font-extrabold uppercase tracking-widest text-gray-700">
                   {t("Siap Bergabung?")}
                 </span>
-                <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl text-black">
                   {t("Wujudkan Masa Depan Digitalmu Bersama FTI Unand")}
                 </h2>
                 <p className="mt-3 text-base text-gray-700 sm:text-lg">
@@ -208,7 +202,7 @@ export default function ProgramPage() {
                 </Link>
                 <Link
                   href="/belajar-di-fti"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white  transition hover:bg-white/20"
                 >
                   {t("Belajar di FTI")}
                 </Link>
